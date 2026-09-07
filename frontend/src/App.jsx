@@ -4,8 +4,12 @@ import "./App.css";
 function App() {
   const [showMainInterface, setShowMainInterface] = useState(false);
 
+  const [identityType, setIdentityType] = useState("");
   const [identityFile, setIdentityFile] = useState(null);
-  const [documentFile, setDocumentFile] = useState(null);
+
+  // --------------------------------
+  // IDENTITY DOCUMENT UPLOAD
+  // --------------------------------
 
   const handleIdentityUpload = (event) => {
     const file = event.target.files[0];
@@ -13,23 +17,6 @@ function App() {
     if (file) {
       setIdentityFile(file);
     }
-  };
-
-  const handleDocumentUpload = (event) => {
-    const file = event.target.files[0];
-
-    if (file) {
-      setDocumentFile(file);
-    }
-  };
-
-  const handleVerify = () => {
-    if (!identityFile || !documentFile) {
-      alert("Please upload both Identity Proof and Government Document.");
-      return;
-    }
-
-    alert("Verification process started!");
   };
 
   // --------------------------------
@@ -50,16 +37,21 @@ function App() {
             Making Digital Documents Trustworthy
           </p>
 
+          <div className="official-badge">
+            Government Document Verification System
+          </div>
+
           <h1>
-            Fake & Manipulated Government
+            Detect Fake & Manipulated
             <br />
-            Document Detection
+            Identity Documents
           </h1>
 
           <p className="description">
-            DigiProof is an intelligent document verification platform
-            designed to detect fake, manipulated and tampered government
-            documents and help users verify their authenticity.
+            DigiProof is a professional document verification platform
+            designed for authorized government officials to examine
+            identity documents submitted by applicants and detect
+            potential forgery, manipulation and tampering.
           </p>
 
           <button
@@ -69,14 +61,19 @@ function App() {
             Start Verification →
           </button>
 
+          <p className="landing-note">
+            For authorized government and verification personnel only
+          </p>
+
         </div>
 
       </div>
     );
   }
 
+
   // --------------------------------
-  // MAIN VERIFICATION INTERFACE
+  // MAIN VERIFICATION PAGE
   // --------------------------------
 
   return (
@@ -100,50 +97,101 @@ function App() {
       </header>
 
 
-      {/* PAGE TITLE */}
+      {/* PAGE HEADER */}
 
       <section className="verification-header">
 
         <div className="badge">
-          AI-Powered Verification
+          AI-Powered Document Verification
         </div>
 
         <h1>
-          Verify Your Government Document
+          Verify Identity Document
         </h1>
 
         <p>
-          Upload your identity proof and the government document
-          you want to verify.
+          Select the document type and upload the identity document
+          submitted by the applicant for verification.
         </p>
 
       </section>
 
 
-      {/* VERIFICATION FLOW */}
+      {/* IDENTITY PROOF CONTAINER */}
 
       <section className="verification-container">
 
-        {/* STEP 1 */}
-
         <div className="upload-card">
+
+          {/* STEP */}
 
           <div className="step-number">
             1
           </div>
 
+
+          {/* CARD HEADING */}
+
           <div className="card-heading">
-            <h2>Identity Proof</h2>
+
+            <h2>
+              Identity Proof
+            </h2>
 
             <span>
               Required
             </span>
+
           </div>
 
+
+          {/* DESCRIPTION */}
+
           <p className="card-description">
-            Upload a valid identity proof such as Aadhaar Card,
-            PAN Card, Voter ID or Passport.
+            Select the type of identity document submitted by the
+            applicant and upload it for authenticity verification.
           </p>
+
+
+          {/* DOCUMENT TYPE */}
+
+          <label className="select-label">
+            Identity Document Type
+          </label>
+
+          <select
+            className="identity-select"
+            value={identityType}
+            onChange={(event) => {
+              setIdentityType(event.target.value);
+              setIdentityFile(null);
+            }}
+          >
+
+            <option value="">
+              Select Identity Proof
+            </option>
+
+            <option value="Aadhaar Card">
+              Aadhaar Card
+            </option>
+
+            <option value="PAN Card">
+              PAN Card
+            </option>
+
+            <option value="Voter ID">
+              Voter ID
+            </option>
+
+            <option value="Passport">
+              Passport
+            </option>
+
+          </select>
+
+
+          {/* UPLOAD AREA */}
 
           <div className="upload-box">
 
@@ -151,114 +199,64 @@ function App() {
               ↑
             </div>
 
+
             {identityFile ? (
+
               <>
-                <h3>{identityFile.name}</h3>
+                <h3 className="file-name">
+                  {identityFile.name}
+                </h3>
 
                 <p className="success-text">
-                  ✓ Identity proof selected
+                  ✓ Document uploaded successfully
                 </p>
               </>
+
             ) : (
+
               <>
                 <h3>
-                  Upload Identity Proof
+                  {identityType
+                    ? `Upload ${identityType}`
+                    : "Select Document Type First"}
                 </h3>
 
                 <p>
-                  Drag & drop or choose a file
+                  Upload the identity document submitted by the applicant
                 </p>
               </>
+
             )}
 
-            <label className="choose-button">
+
+            {/* CHOOSE FILE */}
+
+            <label
+              className={`choose-button ${
+                !identityType ? "disabled-button" : ""
+              }`}
+            >
+
               Choose File
 
               <input
                 type="file"
                 accept=".jpg,.jpeg,.png,.pdf"
                 onChange={handleIdentityUpload}
+                disabled={!identityType}
               />
+
             </label>
 
           </div>
 
+
+          {/* SUPPORTED FORMATS */}
+
           <div className="supported">
+
             Supported: Aadhaar • PAN • Voter ID • Passport
-          </div>
 
-        </div>
-
-
-        {/* CONNECTION */}
-
-        <div className="connection">
-          ↓
-          <span>Compare & Verify</span>
-        </div>
-
-
-        {/* STEP 2 */}
-
-        <div className="upload-card">
-
-          <div className="step-number">
-            2
-          </div>
-
-          <div className="card-heading">
-            <h2>Government Document</h2>
-
-            <span>
-              Required
-            </span>
-          </div>
-
-          <p className="card-description">
-            Upload the government certificate or document
-            whose authenticity you want to verify.
-          </p>
-
-          <div className="upload-box">
-
-            <div className="upload-icon">
-              ↑
-            </div>
-
-            {documentFile ? (
-              <>
-                <h3>{documentFile.name}</h3>
-
-                <p className="success-text">
-                  ✓ Government document selected
-                </p>
-              </>
-            ) : (
-              <>
-                <h3>
-                  Upload Government Document
-                </h3>
-
-                <p>
-                  Drag & drop or choose a file
-                </p>
-              </>
-            )}
-
-            <label className="choose-button">
-              Choose File
-
-              <input
-                type="file"
-                accept=".jpg,.jpeg,.png,.pdf"
-                onChange={handleDocumentUpload}
-              />
-            </label>
-
-          </div>
-
-          <div className="supported">
-            Supported: JPG • PNG • PDF
           </div>
 
         </div>
@@ -271,36 +269,62 @@ function App() {
       <section className="verification-info">
 
         <h2>
-          🔐 How DigiProof Verifies Your Document
+          🔐 DigiProof Document Verification
         </h2>
 
         <div className="info-grid">
 
           <div>
-            <strong>01</strong>
-            <h3>Identity Matching</h3>
+
+            <strong>
+              01
+            </strong>
+
+            <h3>
+              Document Analysis
+            </h3>
+
             <p>
-              Identity details are compared with the uploaded
-              government document.
+              The uploaded identity document is analyzed for
+              signs of manipulation, alteration and forgery.
             </p>
+
           </div>
 
-          <div>
-            <strong>02</strong>
-            <h3>Document Analysis</h3>
-            <p>
-              The document is checked for signs of manipulation,
-              tampering and inconsistencies.
-            </p>
-          </div>
 
           <div>
-            <strong>03</strong>
-            <h3>Verification Result</h3>
+
+            <strong>
+              02
+            </strong>
+
+            <h3>
+              Authenticity Check
+            </h3>
+
             <p>
-              DigiProof provides a verification status and
-              confidence score.
+              Document characteristics and available information
+              are examined to identify suspicious inconsistencies.
             </p>
+
+          </div>
+
+
+          <div>
+
+            <strong>
+              03
+            </strong>
+
+            <h3>
+              Verification Result
+            </h3>
+
+            <p>
+              The system provides a verification status with
+              supporting evidence and confidence information.
+            </p>
+
           </div>
 
         </div>
@@ -308,31 +332,40 @@ function App() {
       </section>
 
 
-      {/* VERIFY BUTTON */}
+      {/* STATUS AREA */}
 
-      <div className="verify-section">
+      {identityFile && (
 
-        <button
-          className="verify-button"
-          onClick={handleVerify}
-          disabled={!identityFile || !documentFile}
-        >
-          🔍 Verify Document
-          <span>→</span>
-        </button>
+        <div className="ready-section">
 
-        <p>
-          Your uploaded documents are securely processed.
-        </p>
+          <div className="ready-icon">
+            ✓
+          </div>
 
-      </div>
+          <div>
+            <h3>
+              Document Ready for Verification
+            </h3>
+
+            <p>
+              {identityType} has been uploaded successfully.
+            </p>
+          </div>
+
+        </div>
+
+      )}
 
 
       {/* BACK BUTTON */}
 
       <button
         className="back-button"
-        onClick={() => setShowMainInterface(false)}
+        onClick={() => {
+          setShowMainInterface(false);
+          setIdentityType("");
+          setIdentityFile(null);
+        }}
       >
         ← Back to Home
       </button>
